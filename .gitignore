@@ -91,3 +91,8 @@ workers/jobs/.wrangler/
 
 # chunk local pool state
 .chunk/*-pool.json
+
+# agent skills a tool installs per machine (chunk CLI) or that live in global skills (sentry-cli)
+.agents/skills/chunk-*/
+.agents/skills/debug-ci-failures/
+.agents/skills/sentry-cli/
