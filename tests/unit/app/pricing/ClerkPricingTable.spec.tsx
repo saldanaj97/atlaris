@@ -736,6 +736,18 @@ describe('ClerkPricingTable', () => {
 
     describe('moving from Pro to Starter', () => {
       const proUntil = new Date(2026, 10, 23, 12);
+
+      // A canceled plan counts as held only until periodEnd, so pin "now"
+      // before proUntil. Faking only Date keeps findBy and userEvent timers real.
+      beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date(2026, 10, 1, 12));
+      });
+
+      afterEach(() => {
+        vi.useRealTimers();
+      });
+
       const heldPro = (overrides: object = {}) => ({
         plan: { hasBaseFee: true, name: 'Pro', slug: 'pro_plan' },
         periodEnd: proUntil,
