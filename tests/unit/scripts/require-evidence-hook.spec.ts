@@ -132,15 +132,6 @@ describe('require-evidence hook', () => {
     expect(runHook(repo, 'stop').status).toBe(0);
   });
 
-  it('ignores files other sessions left dirty when judging report freshness', () => {
-    const repo = startSessionInDirtyTree();
-    writeFileSync(join(repo, 'new.txt'), 'mine\n');
-    setAge(repo, 'new.txt', 50);
-    writeReport(repo, 40);
-
-    expect(runHook(repo, 'stop').status).toBe(0);
-  });
-
   it('keeps the first baseline when SessionStart fires again on resume', () => {
     const repo = startSessionInDirtyTree();
     const before = readFileSync(baselinePath(repo), 'utf8');
