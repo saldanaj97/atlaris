@@ -35,7 +35,7 @@ import {
 import { assertSeededSmokeUserPresent } from '@tests/helpers/smoke/verify-seed';
 import { isNativeTestDbEnabled } from '@tests/setup/native-test-stack';
 import { spawn } from 'node:child_process';
-import { rmSync } from 'node:fs';
+import { existsSync, rmSync } from 'node:fs';
 
 const CHILD_EXIT_TIMEOUT_MS = 5_000;
 
@@ -122,6 +122,24 @@ function cleanSmokeDistDirs(): void {
       // Best-effort cleanup
     }
   }
+}
+
+// Next 16.4's Node proxy adapter gets no distDir from the dev server and can
+// fall back to `<cwd>/.next` when it registers instrumentation. A `next build`
+// output there then loads inside the smoke dev servers; an old one whose hashed
+// externals (require-in-the-middle-<hash>) no longer resolve crashes every
+// request, and Playwright only reports a webServer timeout.
+const MAIN_BUILD_INSTRUMENTATION = '.next/server/instrumentation.js';
+
+function warnAboutMainBuild(): void {
+  if (!existsSync(MAIN_BUILD_INSTRUMENTATION)) {
+    return;
+  }
+  console.warn(
+    `[smoke] Warning: ${MAIN_BUILD_INSTRUMENTATION} exists (a \`next build\` output). ` +
+      'The smoke dev servers can load it instead of their own build. If a server ' +
+      'crashes with "Failed to load external module", remove .next and rerun.',
+  );
 }
 
 function hasProjectFilter(args: string[]): boolean {
@@ -237,6 +255,7 @@ async function main(): Promise<void> {
     throwIfInterrupted();
 
     cleanSmokeDistDirs();
+    warnAboutMainBuild();
 
     const invocations = planPlaywrightInvocations(playwrightArgs);
     let aggregateExitCode = 0;
