@@ -280,12 +280,11 @@ describe('Health Endpoint', () => {
   });
 
   describe('Error Handling', () => {
-    it('should include timestamp in all responses', async () => {
+    it('includes a timestamp from the last minute', async () => {
       const response = await GET(createMockRequest());
       const data = await response.json();
 
       expect(data).toHaveProperty('timestamp');
-      expect(() => new Date(data.timestamp)).not.toThrow();
 
       // Verify timestamp is recent (within last minute)
       const timestamp = new Date(data.timestamp);
