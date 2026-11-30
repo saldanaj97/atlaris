@@ -53,19 +53,7 @@ Before implementing:
 - Pause only the work that depends on an unresolved decision. Complete the authorized preparation before asking for approval, and do not ask again for permission already given.
 - Explicit user instructions override skill defaults, subject to system and developer instructions. A skill does not expand task scope; identify the exact instruction if it would block authorized work.
 
-### 2. Simplicity First
-
-**Minimum code that solves the problem. Nothing speculative.**
-
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
-
-### 3. Surgical Changes
+### 2. Surgical Changes
 
 **Touch only what you must. Clean up only your own mess.**
 
@@ -82,30 +70,6 @@ When your changes create orphans:
 - Don't remove pre-existing dead code unless asked.
 
 The test: Every changed line should trace directly to the user's request.
-
-### 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Verify the affected behavior with the smallest relevant check"
-
-For multi-step tasks, state a brief plan:
-
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
 
 ## Testing
 
@@ -157,11 +121,6 @@ These cover recurring review findings from the 2025-10 → 2026-10 PR retrospect
 - As root, set `SUPABASE_NATIVE_POSTGRES_USER` to an existing non-root OS user; the native runtime will not run Postgres as root.
 - The legacy PostgreSQL 17 path stays available with `ATLARIS_AGENT_DB=postgres` as a legacy switch. There is no automatic fallback.
 - Never provide a hosted URL. See `docs/development/local-database.md` for the environment boundaries and command contracts.
-
-# Core Principles
-
-- No Laziness: Find root causes. No temporary fixes. Senior developer standards.
-- Autonomy: Take ownership. Fix bugs without hand-holding. Be proactive in finding and resolving issues when they arise.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

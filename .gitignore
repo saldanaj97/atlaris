@@ -88,3 +88,6 @@ workers/jobs/.wrangler/
 # verification workflow: per-commit quiz passes and per-branch evidence reports
 .claude/quiz-pass/
 .claude/evidence/
+
+# chunk local pool state
+.chunk/*-pool.json

@@ -22,21 +22,6 @@ ALWAYS refer to these docs for testing standards and patterns when writing, audi
 - [DB test patterns](../docs/testing/db-test-patterns.md) — Drizzle mocking, SQL capture, fixtures
 - [Playwright local smoke](../docs/testing/playwright-local-smoke.md) — disposable DB browser smoke architecture and ownership
 
-## Structure
-
-```
-tests/
-├── unit/              # Pure logic, no IO (fast, parallel)
-├── integration/       # DB + service (sequential, isolated)
-├── playwright/        # Browser smoke tests (Playwright + disposable DB)
-├── security/          # RLS policy verification (sequential)
-├── fixtures/          # Test data factories (users, plans, ids)
-├── helpers/           # DB reset, test utilities
-├── mocks/             # shared/
-├── setup/             # test-env.ts, testcontainers.ts
-└── setup.ts           # Global setup (integration/security)
-```
-
 ## Import paths
 
 Use the same path aliases as the rest of the repo instead of long `../../../../` chains:

@@ -6,12 +6,6 @@
 
 Integrations are currently UI placeholders only. There is no active third-party OAuth or token-storage flow in this module right now.
 
-## Structure
-
-```
-integrations/
-```
-
 ## Current State
 
 - The Google Calendar integration is intentionally not implemented.
