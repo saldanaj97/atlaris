@@ -96,3 +96,9 @@ workers/jobs/.wrangler/
 .agents/skills/chunk-*/
 .agents/skills/debug-ci-failures/
 .agents/skills/sentry-cli/
+.claude/skills/chunk-*/
+.claude/skills/debug-ci-failures/
+
+# per-machine agent tool config: chunk's Codex hooks (cloud agents lack the chunk CLI) and the desktop preview launcher
+.codex/hooks.json
+.claude/launch.json

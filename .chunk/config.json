@@ -1,0 +1,39 @@
+{
+  "commands": [
+    {
+      "name": "install",
+      "run": "pnpm install --frozen-lockfile",
+      "remote": true
+    },
+    {
+      "name": "test",
+      "run": "pnpm test",
+      "role": "gate",
+      "timeout": 300,
+      "remote": true
+    }
+  ],
+  "vcs": {
+    "org": "saldanaj97",
+    "repo": "atlaris"
+  },
+  "validation": {
+    "sidecarImage": "f38692dc-fa62-4f24-b9cc-06a9ea078606"
+  },
+  "orgID": "5dc7b130-07ab-4e33-a67b-043c71477d5e",
+  "environment": {
+    "stack": "typescript",
+    "setup": [
+      {
+        "name": "system",
+        "command": "curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash - && sudo apt-get install -y nodejs --no-install-recommends && sudo rm -rf /var/lib/apt/lists/* && sudo npm install -g pnpm@11.9.0 && sudo usermod -aG docker \"$(id -un)\""
+      },
+      {
+        "name": "install",
+        "command": "pnpm install --frozen-lockfile"
+      }
+    ],
+    "image": "cimg/node",
+    "image_version": "24.19"
+  }
+}
