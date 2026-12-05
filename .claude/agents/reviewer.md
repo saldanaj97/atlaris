@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Fresh-context reviewer for a finished change. Give it only the brief, the diff and the raw evidence (commands plus output). Use after every non-trivial change, before the quiz.
+description: Fresh-context reviewer for a finished change. Give it only the brief, the diff and the raw evidence (commands plus output). Use after every non-trivial change.
 tools: Read, Grep, Glob
 ---
 
