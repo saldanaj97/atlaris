@@ -23,5 +23,9 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true,
+    "agent-factory@agent-plugins": true
   }
 }
