@@ -26,6 +26,7 @@
   },
   "enabledPlugins": {
     "mattpocock-skills@claude-plugins-official": true,
+    "parallel@parallel-agent-skills": true,
     "agent-factory@agent-plugins": true
   }
 }
